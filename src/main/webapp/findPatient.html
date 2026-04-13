@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Find Patient</title>
+<style>
+body{font-family:Arial;background:#f5f5f5;text-align:center;}
+form{background:#fff;padding:20px;margin:20px auto;width:280px;border-radius:10px;box-shadow:0 0 10px gray;}
+input{width:90%;padding:8px;margin-top:5px;}
+button{padding:8px 15px;border:none;border-radius:5px;cursor:pointer;}
+.find{background:blue;color:white;}
+.nav{background:#555;color:white;}
+</style>
+</head>
+<body>
+<h2>Find Patient By ID</h2>
+<form action="findPatient" method="post">
+Enter Patient ID:<br>
+<input type="number" name="id" required><br><br>
+<button type="submit" class="find">Find Patient</button>
+</form>
+<a href="home"><button class="nav">Home</button></a>
+<a href="logout"><button class="nav">Logout</button></a>
+</body>
+</html>

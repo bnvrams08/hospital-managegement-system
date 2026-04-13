@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Add Patient</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f5f5f5;
+            text-align: center;
+        }
+        form {
+            background-color: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+        input, select {
+            width: 90%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+        button {
+            padding: 8px 15px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .submit-btn {
+            background-color: green;
+            color: white;
+        }
+        .nav-btn {
+            background-color: #555;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<h2>Add Patient</h2>
+<form action="addPatient" method="post">
+    Name:<br>
+    <input type="text" name="name" required><br><br>
+    Age:<br>
+    <input type="number" name="age" required><br><br>
+    Gender:<br>
+    <select name="gender">
+        <option>Male</option>
+        <option>Female</option>
+    </select><br><br>
+    Disease:<br>
+    <input type="text" name="disease"><br><br>
+    Phone:<br>
+    <input type="text" name="phone"><br><br>
+    <button type="submit" class="submit-btn">Add Patient</button>
+</form>
+<a href="home">
+    <button class="nav-btn">Home</button>
+</a>
+<a href="logout">
+    <button class="nav-btn">Logout</button>
+</a>
+</body>
+</html>
