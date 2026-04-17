@@ -8,28 +8,25 @@ import javax.servlet.http.*;
 public class Login extends HttpServlet {
     protected void doPost(HttpServletRequest req, HttpServletResponse res)
             throws ServletException, IOException {
-        String email    = req.getParameter("email");
+        String email = req.getParameter("email");
         String password = req.getParameter("password");
-        PrintWriter out = res.getWriter();
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
             Connection con = DriverManager.getConnection(
-                    "jdbc:mysql://localhost:3306/hospital", "root", "root");
+                    "jdbc:mysql://localhost:3306/hospital",
+                    "root", "root");
             PreparedStatement ps = con.prepareStatement(
                     "SELECT * FROM staff WHERE email=?");
             ps.setString(1, email);
             ResultSet rs = ps.executeQuery();
+            PrintWriter out = res.getWriter();
             if (rs.next()) {
                 String dbpass = rs.getString("password");
                 if (password.equals(dbpass)) {
-                    // Password OK — send OTP for 2FA
-                    int otp = OtpUtil.generateOtp();
-                    OtpUtil.sendOtpEmail(email, otp);
+                    // ✅ CREATE SESSION
                     HttpSession session = req.getSession();
-                    session.setAttribute("login_otp",      otp);
-                    session.setAttribute("login_otp_time", System.currentTimeMillis());
-                    session.setAttribute("login_email",    email);
-                    res.sendRedirect("login-otp.html");
+                    session.setAttribute("user", email);
+                    res.sendRedirect("home"); // go to home
                 } else {
                     out.println("<h1>Wrong Password</h1>");
                     req.getRequestDispatcher("login.html").include(req, res);
